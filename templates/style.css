@@ -1,0 +1,17 @@
+:root { --fond: #eef2f8; --carte: #fff; --texte: #1c2540; --bleu: #2747c7; --soleil: #ffc83d; }
+* { box-sizing: border-box; }
+body { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; background: var(--fond); color: var(--texte); font: 1rem/1.6 system-ui, sans-serif; }
+h1 { margin: 0 0 1.5rem; padding: 1rem 1.5rem; background: var(--bleu); color: #fff; border-bottom: 6px solid var(--soleil); border-radius: 12px; font-size: 1.8rem; }
+h2 { font-size: 1.35rem; }
+form { padding: .5rem 1.5rem; background: var(--carte); border-radius: 12px; }
+form label { display: block; font-weight: 600; }
+input, select { display: block; width: 100%; margin-top: .25rem; padding: .6rem; border: 1px solid #aab4cc; border-radius: 8px; font: inherit; background: #fff; }
+button { padding: .6rem 1.25rem; border: 0; border-radius: 8px; background: var(--bleu); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+button:hover { filter: brightness(1.15); }
+a { color: var(--bleu); font-weight: 600; }
+:focus-visible { outline: 3px solid var(--soleil); outline-offset: 2px; }
+#events { list-style: none; padding: 0; }
+#events li { margin-bottom: 1rem; padding: 1rem 1.5rem; background: var(--carte); border-left: 6px solid var(--bleu); border-radius: 12px; }
+#events h3 { margin: 0 0 .5rem; color: var(--bleu); }
+#events p { margin: .1rem 0; }
+#events p:last-child { margin-top: .6rem; }
