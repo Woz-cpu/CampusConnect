@@ -15,3 +15,7 @@ a { color: var(--bleu); font-weight: 600; }
 #events h3 { margin: 0 0 .5rem; color: var(--bleu); }
 #events p { margin: .1rem 0; }
 #events p:last-child { margin-top: .6rem; }
+#registrations { list-style: none; padding: 0; }
+#registrations li { margin-bottom: 1rem; padding: 1rem 1.5rem; background: var(--carte); border-left: 6px solid var(--soleil); border-radius: 12px; }
+#registrations h4 { margin: 0 0 .5rem; color: var(--bleu); }
+#registrations p { margin: .1rem 0; }

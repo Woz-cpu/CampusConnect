@@ -9,6 +9,31 @@ const form = document.querySelector("form");
 if (page === "account") {
   if (!connected) location.href = "login.html";
   document.getElementById("email").textContent = connected;
+  const registrationsList = document.getElementById("registrations");
+  const registrationsMessage = document.getElementById("registrations-message");
+  try {
+    const registrations = JSON.parse(localStorage.getItem("eventRegistrations") || "[]");
+    if (!Array.isArray(registrations)) throw new Error("Invalid registrations");
+    const mine = registrations
+      .filter((registration) => registration.user === connected)
+      .sort((a, b) => new Date(a.start) - new Date(b.start));
+
+    if (mine.length === 0) {
+      registrationsMessage.textContent = "Vous n'êtes inscrit à aucun événement.";
+    } else {
+      mine.forEach((registration) => {
+        const item = document.createElement("li");
+        const name = document.createElement("h4");
+        const details = document.createElement("p");
+        name.textContent = registration.eventName;
+        details.textContent = registration.campus + " - " + new Date(registration.start).toLocaleString("fr-FR") + " - " + registration.place;
+        item.append(name, details);
+        registrationsList.append(item);
+      });
+    }
+  } catch {
+    registrationsMessage.textContent = "Impossible de charger vos inscriptions enregistrées.";
+  }
   document.getElementById("logout").onclick = () => {
     sessionStorage.removeItem("user");
     location.href = "login.html";
