@@ -17,6 +17,14 @@ const EVENTS = [
     organizer: "Association sportive", description: "Tournoi par équipes de cinq." },
 ];
 
+// US8 (PE-12) : on ajoute au catalogue les événements créés par les organisateurs.
+try {
+  const createdEvents = JSON.parse(localStorage.getItem("createdEvents") || "[]");
+  if (Array.isArray(createdEvents)) EVENTS.push(...createdEvents);
+} catch {
+  // Stockage illisible : on garde seulement les événements de démonstration.
+}
+
 // Même connexion que le reste du site (voir app.js, non modifié).
 const connected = sessionStorage.getItem("user");
 const campuses = JSON.parse(localStorage.getItem("campuses") || "{}");
@@ -64,7 +72,7 @@ function showEvents(campus) {
     addLine(item, "p", "Heure : " + start.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }));
     addLine(item, "p", "Lieu : " + e.place);
     addLine(item, "p", "Organisateur : " + e.organizer);
-    addLine(item, "p", e.description);
+    if (e.description) addLine(item, "p", e.description);
 
     // Une inscription est liée à la fois à l'étudiant et à l'événement.
     const isRegistered = () => registrations.some((registration) =>

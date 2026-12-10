@@ -5,7 +5,7 @@ h1 { margin: 0 0 1.5rem; padding: 1rem 1.5rem; background: var(--bleu); color: #
 h2 { font-size: 1.35rem; }
 form { padding: .5rem 1.5rem; background: var(--carte); border-radius: 12px; }
 form label { display: block; font-weight: 600; }
-input, select { display: block; width: 100%; margin-top: .25rem; padding: .6rem; border: 1px solid #aab4cc; border-radius: 8px; font: inherit; background: #fff; }
+input, select, textarea { display: block; width: 100%; margin-top: .25rem; padding: .6rem; border: 1px solid #aab4cc; border-radius: 8px; font: inherit; background: #fff; }
 button { padding: .6rem 1.25rem; border: 0; border-radius: 8px; background: var(--bleu); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 button:hover { filter: brightness(1.15); }
 a { color: var(--bleu); font-weight: 600; }
@@ -19,3 +19,5 @@ a { color: var(--bleu); font-weight: 600; }
 #registrations li { margin-bottom: 1rem; padding: 1rem 1.5rem; background: var(--carte); border-left: 6px solid var(--soleil); border-radius: 12px; }
 #registrations h4 { margin: 0 0 .5rem; color: var(--bleu); }
 #registrations p { margin: .1rem 0; }
+#create-message.success { padding: .75rem 1rem; border-radius: 8px; background: #dff5e3; color: #14532d; }
+#create-message.error { padding: .75rem 1rem; border-radius: 8px; background: #fde2e2; color: #7f1d1d; }

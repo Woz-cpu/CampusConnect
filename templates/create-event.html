@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>CampusConnect - Créer un événement</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script/create-event.js" defer></script>
+</head>
+<body>
+  <h1>CampusConnect</h1>
+  <h2>Créer un événement</h2>
+  <p>Les champs marqués * sont obligatoires.</p>
+  <form id="create-event" novalidate>
+    <p><label>Nom de l'événement * <input type="text" name="name" required></label></p>
+    <p><label>Date * <input type="date" name="date" required></label></p>
+    <p><label>Heure * <input type="time" name="time" required></label></p>
+    <p><label>Lieu * <input type="text" name="place" required></label></p>
+    <p><label>Campus * <select name="campus" required><option value="">Choisir…</option></select></label></p>
+    <p><label>Organisateur <input type="text" name="organizer" placeholder="Votre association ou service"></label></p>
+    <p><label>Description <textarea name="description" rows="3"></textarea></label></p>
+    <p><button type="submit">Créer l'événement</button></p>
+  </form>
+  <p id="create-message" role="status"></p>
+  <p><a href="events.html">Voir le catalogue des événements</a></p>
+  <p><a href="account.html">Retour à mon espace</a></p>
+</body>
+</html>
