@@ -44,6 +44,11 @@ function showEvents(campus) {
   const list = document.getElementById("events");
   const message = document.getElementById("events-message");
   const registrationMessage = document.getElementById("registration-message");
+  // Affiche un message d'inscription (vert = succès, rouge = erreur).
+  const setMsg = (text) => {
+    registrationMessage.textContent = text;
+    registrationMessage.className = !text ? "" : /bien été prise|déjà|plus inscrit/.test(text) ? "success" : "error";
+  };
   let registrationLoadError = false;
   let registrations = [];
   try {
@@ -52,7 +57,7 @@ function showEvents(campus) {
     registrations = savedRegistrations;
   } catch {
     registrationLoadError = true;
-    registrationMessage.textContent = "Impossible de charger les inscriptions enregistrées.";
+    setMsg("Impossible de charger les inscriptions enregistrées.");
   }
   const now = new Date();
   const upcoming = EVENTS
@@ -84,7 +89,7 @@ function showEvents(campus) {
     button.disabled = registrationLoadError;
     button.onclick = () => {
       if (registrationLoadError) return;
-      registrationMessage.textContent = "";
+      setMsg("");
       if (isRegistered()) {
         if (!window.confirm("Confirmer votre désinscription de « " + e.name + " » ?")) return;
 
@@ -98,7 +103,7 @@ function showEvents(campus) {
           if (!registrationExists) {
             registrations = latestRegistrations;
             button.textContent = isRegistered() ? "Se désinscrire" : "S'inscrire";
-            registrationMessage.textContent = "Vous n'êtes plus inscrit à cet événement.";
+            setMsg("Vous n'êtes plus inscrit à cet événement.");
             return;
           }
 
@@ -108,9 +113,9 @@ function showEvents(campus) {
           localStorage.setItem("eventRegistrations", JSON.stringify(updatedRegistrations));
           registrations = updatedRegistrations;
           button.textContent = "S'inscrire";
-          registrationMessage.textContent = "Votre désinscription de « " + e.name + " » a bien été prise en compte.";
+          setMsg("Votre désinscription de « " + e.name + " » a bien été prise en compte.");
         } catch {
-          registrationMessage.textContent = "La désinscription n'a pas pu être enregistrée. Vérifiez le stockage du navigateur et réessayez.";
+          setMsg("La désinscription n'a pas pu être enregistrée. Vérifiez le stockage du navigateur et réessayez.");
         }
         return;
       }
@@ -124,7 +129,7 @@ function showEvents(campus) {
         )) {
           registrations = latestRegistrations;
           button.textContent = "Se désinscrire";
-          registrationMessage.textContent = "Vous êtes déjà inscrit à cet événement.";
+          setMsg("Vous êtes déjà inscrit à cet événement.");
           return;
         }
 
@@ -139,9 +144,9 @@ function showEvents(campus) {
         localStorage.setItem("eventRegistrations", JSON.stringify(updatedRegistrations));
         registrations = updatedRegistrations;
         button.textContent = "Se désinscrire";
-        registrationMessage.textContent = "Votre inscription à « " + e.name + " » a bien été prise en compte.";
+        setMsg("Votre inscription à « " + e.name + " » a bien été prise en compte.");
       } catch {
-        registrationMessage.textContent = "L'inscription n'a pas pu être enregistrée. Vérifiez le stockage du navigateur et réessayez.";
+        setMsg("L'inscription n'a pas pu être enregistrée. Vérifiez le stockage du navigateur et réessayez.");
       }
     };
     item.append(button);
@@ -170,3 +175,9 @@ if (!connected) {
   };
   display();
 }
+
+// Déconnexion
+document.getElementById("logout").onclick = () => {
+  sessionStorage.removeItem("user");
+  location.href = "login.html";
+};

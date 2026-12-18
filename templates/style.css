@@ -21,3 +21,7 @@ a { color: var(--bleu); font-weight: 600; }
 #registrations p { margin: .1rem 0; }
 #create-message.success { padding: .75rem 1rem; border-radius: 8px; background: #dff5e3; color: #14532d; }
 #create-message.error { padding: .75rem 1rem; border-radius: 8px; background: #fde2e2; color: #7f1d1d; }
+#registration-message.success { padding: .75rem 1rem; border-radius: 8px; background: #dff5e3; color: #14532d; }
+#registration-message.error { padding: .75rem 1rem; border-radius: 8px; background: #fde2e2; color: #7f1d1d; }
+#registration-message:empty, #create-message:empty { display: none; }
+#logout { background: #5b6785; }

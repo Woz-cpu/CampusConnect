@@ -60,3 +60,9 @@ form.onsubmit = (event) => {
   message.className = "success";
   form.reset();
 };
+
+// Déconnexion
+document.getElementById("logout").onclick = () => {
+  sessionStorage.removeItem("user");
+  location.href = "login.html";
+};
